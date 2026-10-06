@@ -44,13 +44,13 @@ flowchart LR
     %% ===================== SOURCES =====================
     subgraph SRC["Clock Sources"]
         direction TB
-        Y2(["<b>Y2</b><br/>48 MHz crystal"])
-        J16(["<b>J16</b><br/>SMA coax · ext. ref"])
-        Y1(["<b>Y1</b><br/>25 MHz XO"])
+        Y2(["<b>Y2</b><br/>48 MHz"])
+        J16(["<b>J16</b><br/>SMA ext. ref"])
+        Y1(["<b>Y1</b><br/>25 MHz"])
     end
 
     %% ===================== JITTER CLEANER =====================
-    U13{{"<b>U13</b><br/>Si5340B<br/>Jitter-cleaning PLL"}}
+    U13{{"<b>U13</b><br/>Si5340B<br/>"}}
 
     %% ===================== CLOCK NETS =====================
     WR("<b>WR_CLK0</b><br/>LVDS")
@@ -60,22 +60,22 @@ flowchart LR
     CLK2("<b>CLK2</b><br/>25 MHz")
 
     %% ===================== FPGA =====================
-    subgraph U1["U1 · Artix-7 XC7A35T-CSG325"]
+    subgraph U1["<b>U1 Artix-7 XC7A35T</b>"]
         direction TB
-        subgraph GTP["GTP Quad 216 → 4× SFP+"]
+        subgraph GTP["GTP Quad 216 (4x SFP)"]
             direction TB
-            GTP0["MGTREFCLK0<br/>D6 / D5"]
-            GTP1["MGTREFCLK1<br/>B6 / B5"]
+            GTP0["<b>MGTREFCLK0</b><br/>D6 / D5"]
+            GTP1["<b>MGTREFCLK1</b><br/>B6 / B5"]
         end
-        SRCC["SRCC · bank 15<br/>pin D13"]
-        MRCC["MRCC · bank 15<br/>pin E15"]
+        SRCC["SRCC bank 15<br/>pin <b>D13</b>"]
+        MRCC["MRCC bank 15<br/>pin <b>E15</b>"]
     end
 
     PHY[["<b>U7</b> RTL8211F<br/>Gigabit Ethernet PHY"]]
 
     %% ===================== CONNECTIONS =====================
-    Y2  -- "XA / XB" --> U13
-    J16 -- "IN0" --> U13
+    Y2  --> U13
+    J16 --> U13
     U13 ==> WR
     U13 --> C25
     U13 --> C20
