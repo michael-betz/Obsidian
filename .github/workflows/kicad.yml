@@ -3,7 +3,7 @@ name: Kicad CI for Obsidian
 on: [push, pull_request]
 
 jobs:
-  kicad9-test:
+  obsidian-release:
     runs-on: ubuntu-latest
     container:
       image: kicad/kicad:9.0
