@@ -1,5 +1,12 @@
 # Obsidian
 
+## FORK
+This fork adds CI to automatically generate a release package.
+
+__Latest release__
+
+[obsidian_release.zip](https://nightly.link/michael-betz/Obsidian/workflows/kicad.yml/main/obsidian_release.zip)
+
 ## Description
 
 Obsidian is a FPGA carrier board in development, designed to interface with ADC and DAC devices,

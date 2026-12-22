@@ -37,7 +37,8 @@ jobs:
       - name: Layout export
         run: |
           kicad-cli pcb drc --severity-error --schematic-parity $PCB_FILE
-          kicad-cli pcb render -o render.jpg $PCB_FILE
+          kicad-cli pcb render -o render_top.jpg --side top $PCB_FILE
+          kicad-cli pcb render -o render_bottom.jpg --side bottom $PCB_FILE
           kicad-cli pcb export gerbers -o grb -l $LAYERS $PCB_FILE
           kicad-cli pcb export drill -o grb/ $PCB_FILE
           kicad-cli pcb export pos $PCB_FILE
