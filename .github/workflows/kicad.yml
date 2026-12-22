@@ -1,0 +1,28 @@
+name: Kicad CI for Obsidian
+
+on: [push, pull_request]
+
+jobs:
+  kicad9-test:
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:9.0
+      options: --user root
+
+    steps:
+      - name: clone
+        uses: actions/checkout@v4
+
+      - name: Schematic
+        run: |
+          mkdir -p release
+          cd release
+          # Note: add --exit-code-violations to fail on errors
+          kicad-cli sch erc --severity-error ../Obsidian/Obsidian.kicad_sch
+          kicad-cli sch export pdf ../Obsidian/Obsidian.kicad_sch
+
+      - name: archive_results
+        uses: actions/upload-artifact@v4
+        with:
+          name: obsidian_release
+          path: release
